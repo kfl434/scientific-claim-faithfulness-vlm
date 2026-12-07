@@ -28,7 +28,7 @@ flowchart TD
 ### Evaluation data and task
 
 - **300 records:** 150 natural and 150 enriched records, analyzed separately because their sampling distributions differ. The 4,800 combinations contain 26,160 sentence-level predictions across the 16 VLM conditions.
-- **Labels:** `Supported`, `Unsupported Causal Mechanistic`, `Unsupported Entity`, `Unsupported Numerical`, and `Unsupported Other`.
+- **Labels:** `Supported`, `Unsupported Causal Mechanistic`, `Unsupported Entity`, `Scope Overgeneralization`, and `Contradiction`.
 - **Metrics:** sentence macro-F1 averages class-level F1; paragraph exact match (PEM) requires every sentence label in a record to match the scoring rule. The task supports multiple acceptable labels; see the verification script for normalization details.
 - A 40-record, 225-sentence human review included 56 sentences judged decidable. The review was completed by one person, without blinding. Its scope is a quality check, not an independently annotated replacement test set.
 
