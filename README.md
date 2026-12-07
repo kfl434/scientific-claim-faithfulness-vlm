@@ -68,7 +68,15 @@ Long text is split into chunks of at most 75 content tokens, encoded and mean-po
 | Qwen3.6, C few-shot | 0.368 | 0.462 | Higher than A for this model in both groups. |
 | CLIP classifier, either seed | 0.194 | 0.181 | Both seeds predicted `Supported` for every evaluation sentence. |
 
-The classifier's natural-group PEM is **0.720**, while its enriched-group PEM is **0.000**. Its high natural PEM coexists with single-label collapse, illustrating why accuracy or paragraph exact match alone can be misleading for an imbalanced sample. This is a negative finding: the classifier did not distinguish the unsupported categories in this evaluation. The evidence-first prompt did not consistently improve results across models. The complete comparisons are in [classifier comparison](results/classifier/comparison.csv) and [VLM summary](results/summary.csv).
+**Main findings on this evaluation:**
+
+1. **Prompting matters, but its effect depends on the model.** Qwen3.6 with three examples achieves the highest macro-F1 among the 16 VLM conditions in each group: 0.368 natural and 0.462 enriched, versus 0.243 and 0.331 with direct prompting. The three-example prompt does not improve every model in both groups: DeepSeek's natural score falls from 0.302 to 0.291. The category-boundary prompt exceeds direct prompting in three of four models on the natural group and all four on the enriched group.
+2. **Asking for evidence first did not reliably improve classification.** Evidence-first scores were below each model's three-example score in both groups; compared with direct prompting, the direction varied in the enriched group. This condition analyzes supplied evidence and does not independently retrieve evidence spans.
+3. **The classifier collapsed to one label.** Both classifier seeds predicted `Supported` for all 1,635 evaluation sentences; they did not distinguish the four unsupported categories. This is a negative result for this classifier configuration, not a finding that fine-tuning cannot work.
+4. **A high PEM can hide failure on minority classes.** The all-Supported classifier reaches natural-group PEM **0.720**, but enriched-group PEM **0.000**. Report sentence macro-F1, per-class results and prediction distributions alongside PEM; the two groups were sampled differently and must be interpreted separately.
+5. **The best overall condition still misses a category.** Qwen3.6 with three examples has F1 **0.000** for `Scope Overgeneralization` in each group, despite leading both groups on macro-F1. A high aggregate score alone does not establish reliable error detection.
+
+The [full results analysis](docs/RESULTS_ANALYSIS.md) explains these comparisons, the human-reviewed sample and a numerical-interpretation example. Exact values and all conditions are available in [classifier comparison](results/classifier/comparison.csv), [VLM summary](results/summary.csv), and [per-class metrics](results/class_metrics.csv).
 
 ## File map and traceability
 
@@ -86,6 +94,7 @@ The classifier's natural-group PEM is **0.720**, while its enriched-group PEM is
 | [`results/classifier/weights/`](results/classifier/weights/) | Validation-selected classifier model weights for both seeds. Original optimizer checkpoints remain in the private backup. |
 | [`scripts/verify_results.py`](scripts/verify_results.py) | Offline verification of the saved VLM metrics. |
 | [`docs/PROVENANCE.md`](docs/PROVENANCE.md) | Data lineage, recovery, classifier prerequisites and access limitations. |
+| [`docs/RESULTS_ANALYSIS.md`](docs/RESULTS_ANALYSIS.md) | Prompt-by-prompt comparison, classifier findings, human-review evidence and interpretation. |
 
 ## Reproduce and verify
 
