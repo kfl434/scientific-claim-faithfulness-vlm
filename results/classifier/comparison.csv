@@ -1,0 +1,37 @@
+group,model,method,macro_f1,pem,records
+natural,CLIP full-text seed 2026,same images; full text chunks,0.19442970822281166,0.72,150
+enriched,CLIP full-text seed 2026,same images; full text chunks,0.18061224489795918,0.0,150
+natural,CLIP full-text seed 2027,same images; full text chunks,0.19442970822281166,0.72,150
+enriched,CLIP full-text seed 2027,same images; full text chunks,0.18061224489795918,0.0,150
+natural,deepseek-ai/DeepSeek-V4.1-Flash,A_direct,0.30193838952042396,0.23333333333333334,150
+natural,deepseek-ai/DeepSeek-V4.1-Flash,B_boundaries,0.28748220746734754,0.22,150
+natural,deepseek-ai/DeepSeek-V4.1-Flash,C_fewshot,0.2909402977752704,0.37333333333333335,150
+natural,deepseek-ai/DeepSeek-V4.1-Flash,D_evidence,0.19947708237259637,0.09333333333333334,150
+natural,Qwen/Qwen3.8-27B,A_direct,0.18544676769483537,0.07333333333333333,150
+natural,Qwen/Qwen3.8-27B,B_boundaries,0.21797769104637493,0.14,150
+natural,Qwen/Qwen3.8-27B,C_fewshot,0.23284729604327142,0.16,150
+natural,Qwen/Qwen3.8-27B,D_evidence,0.16175432375793491,0.09333333333333334,150
+natural,Qwen/Qwen3.6-35B-A3B,A_direct,0.24250605718880017,0.2,150
+natural,Qwen/Qwen3.6-35B-A3B,B_boundaries,0.32182720946823606,0.4,150
+natural,Qwen/Qwen3.6-35B-A3B,C_fewshot,0.3680435500803038,0.4666666666666667,150
+natural,Qwen/Qwen3.6-35B-A3B,D_evidence,0.21913814360236256,0.24666666666666667,150
+natural,Pro/moonshotai/Kimi-K2.6,A_direct,0.2954448912877417,0.29333333333333333,150
+natural,Pro/moonshotai/Kimi-K2.6,B_boundaries,0.3183959488755449,0.2733333333333333,150
+natural,Pro/moonshotai/Kimi-K2.6,C_fewshot,0.32365156889767405,0.28,150
+natural,Pro/moonshotai/Kimi-K2.6,D_evidence,0.20766696392605924,0.06666666666666667,150
+enriched,deepseek-ai/DeepSeek-V4.1-Flash,A_direct,0.33486860532864193,0.10666666666666667,150
+enriched,deepseek-ai/DeepSeek-V4.1-Flash,B_boundaries,0.38324544585914877,0.11333333333333333,150
+enriched,deepseek-ai/DeepSeek-V4.1-Flash,C_fewshot,0.3825997240945585,0.16,150
+enriched,deepseek-ai/DeepSeek-V4.1-Flash,D_evidence,0.3504386675890677,0.06,150
+enriched,Qwen/Qwen3.8-27B,A_direct,0.26051194121639043,0.07333333333333333,150
+enriched,Qwen/Qwen3.8-27B,B_boundaries,0.33002025173985305,0.08666666666666667,150
+enriched,Qwen/Qwen3.8-27B,C_fewshot,0.3356840385740426,0.08666666666666667,150
+enriched,Qwen/Qwen3.8-27B,D_evidence,0.30051811940937867,0.06666666666666667,150
+enriched,Qwen/Qwen3.6-35B-A3B,A_direct,0.33052309473093394,0.11333333333333333,150
+enriched,Qwen/Qwen3.6-35B-A3B,B_boundaries,0.3617904363349123,0.12666666666666668,150
+enriched,Qwen/Qwen3.6-35B-A3B,C_fewshot,0.461945998492243,0.24666666666666667,150
+enriched,Qwen/Qwen3.6-35B-A3B,D_evidence,0.3095916373531559,0.04,150
+enriched,Pro/moonshotai/Kimi-K2.6,A_direct,0.4143200221310404,0.18666666666666668,150
+enriched,Pro/moonshotai/Kimi-K2.6,B_boundaries,0.4339717069940268,0.18666666666666668,150
+enriched,Pro/moonshotai/Kimi-K2.6,C_fewshot,0.42573002226974355,0.2733333333333333,150
+enriched,Pro/moonshotai/Kimi-K2.6,D_evidence,0.35741587102714883,0.09333333333333334,150

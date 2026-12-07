@@ -1,0 +1,14 @@
+{
+  "version": "same_images_full_text_chunks_v1",
+  "feature_fingerprint": "192ababb4587c3fd66ab4574db997a04fab2f6dbdc15cf1ddb930cdb11d1fd60",
+  "input_template": "unchanged original claim + captions + paragraph context",
+  "text_sequences": 17102,
+  "source_text_tokens": 5616296,
+  "processed_text_tokens": 5616296,
+  "omitted_text_tokens": 0,
+  "text_chunks": 83328,
+  "tokens_per_chunk": 75,
+  "text_pooling": "mean of CLIP pooled features for every chunk",
+  "image_preprocessing": "unchanged; reuse the original CLIP-processor image features; all record images mean pooled",
+  "caveat": "Token coverage is not comprehension; chunk pooling does not allow cross-chunk attention. Original image resizing/cropping is unchanged."
+}

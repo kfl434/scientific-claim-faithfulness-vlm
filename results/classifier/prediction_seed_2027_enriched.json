@@ -1,0 +1,1228 @@
+{
+  "seed": 2027,
+  "group": "enriched",
+  "metrics": {
+    "macro_f1": 0.18061224489795918,
+    "pem": 0.0,
+    "sentence_accuracy": 0.8232558139534883,
+    "per_label": {
+      "Supported": {
+        "tp": 708,
+        "fp": 152,
+        "fn": 0,
+        "precision": 0.8232558139534883,
+        "recall": 1.0,
+        "f1": 0.903061224489796,
+        "support": 708,
+        "predicted": 860
+      },
+      "Unsupported Causal Mechanistic": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 17,
+        "precision": 0,
+        "recall": 0.0,
+        "f1": 0,
+        "support": 17,
+        "predicted": 0
+      },
+      "Unsupported Entity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 34,
+        "precision": 0,
+        "recall": 0.0,
+        "f1": 0,
+        "support": 34,
+        "predicted": 0
+      },
+      "Scope Overgeneralization": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 76,
+        "precision": 0,
+        "recall": 0.0,
+        "f1": 0,
+        "support": 76,
+        "predicted": 0
+      },
+      "Contradiction": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 25,
+        "precision": 0,
+        "recall": 0.0,
+        "f1": 0,
+        "support": 25,
+        "predicted": 0
+      }
+    },
+    "records": 150,
+    "sentences": 860
+  },
+  "prediction_counts": {
+    "Supported": 860
+  },
+  "predictions": {
+    "298": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "525": [
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "809": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "731": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "484": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "68": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "803": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "820": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "982": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "1025": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "310": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "654": [
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "433": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "1074": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "763": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "965": [
+      "Supported",
+      "Supported"
+    ],
+    "852": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "788": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "23": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "213": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "399": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "859": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "388": [
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "335": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "766": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "738": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "223": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "819": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "243": [
+      "Supported",
+      "Supported"
+    ],
+    "55": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "850": [
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "649": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "116": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "139": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "320": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "404": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "609": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "154": [
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "402": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "308": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "149": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "811": [
+      "Supported"
+    ],
+    "848": [
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "0": [
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "656": [
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "449": [
+      "Supported",
+      "Supported"
+    ],
+    "889": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "344": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "886": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "214": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "172": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "365": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "146": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "986": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "336": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "355": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "1041": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "710": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "48": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "688": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "1057": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "746": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "35": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "281": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "190": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "741": [
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "357": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "262": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "789": [
+      "Supported",
+      "Supported"
+    ],
+    "260": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "3": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "1103": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "219": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "558": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "73": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "1011": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "370": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "126": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "137": [
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "864": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "127": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "58": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "951": [
+      "Supported"
+    ],
+    "207": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "144": [
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "337": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "318": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "340": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "530": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "815": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "709": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "1086": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "615": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "17": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "1017": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "824": [
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "662": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "423": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "847": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "574": [
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "115": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "305": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "230": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "162": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "630": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "985": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "867": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "559": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "386": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "494": [
+      "Supported",
+      "Supported"
+    ],
+    "970": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "90": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "911": [
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "672": [
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "287": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "227": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "372": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "878": [
+      "Supported",
+      "Supported"
+    ],
+    "358": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "1029": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "122": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "44": [
+      "Supported",
+      "Supported"
+    ],
+    "1028": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "155": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "822": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "552": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "1008": [
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "1035": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "961": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "208": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "373": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "898": [
+      "Supported",
+      "Supported"
+    ],
+    "339": [
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "415": [
+      "Supported",
+      "Supported"
+    ],
+    "288": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "875": [
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "594": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "453": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "138": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "1079": [
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "944": [
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "959": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "1044": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "78": [
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "27": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "1088": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "600": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "721": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "242": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ],
+    "491": [
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported",
+      "Supported"
+    ]
+  }
+}

@@ -1,70 +1,113 @@
-# Prompt strategies for scientific-claim verification
+# Scientific Claim Faithfulness: Vision–Language Models and a Fine-Tuned Classifier
 
-This CSC6052 D4 project evaluates whether a sentence from a scientific paper is supported by its associated figures or tables. We compare four vision-language models and four prompt strategies on the same 300 Track 1 records from NLPCC 2026 Shared Task 10: 4,800 model–prompt–record combinations, containing 26,160 sentence predictions.
+**CSC6052 Final Project · D4 · NLPCC 2026 Shared Task 10, Track 1**
 
-## Research question and headline results
+Can a system determine whether sentences in a scientific paper are supported by their accompanying figures and tables? This project compares **four vision–language models (VLMs) under four prompting strategies**, then adds a **partially fine-tuned CLIP-based classifier** as a distinct supervised baseline. The comparison uses the same selected evaluation records and Track 1 metrics.
 
-How do model and prompting choices affect evidence-based classification? In the natural group (150 records), Qwen3.6 with direct vs. three-shot prompting achieves sentence macro-F1 0.243 vs. 0.368; in the enriched group (150 records) it achieves 0.331 vs. 0.462. These are within-group comparisons on this dataset, not a claim of universal superiority. The evidence-first condition does not consistently improve scores. Full precision and both sample variants are in `results/summary.csv`.
+## Research motivation
 
-An all-Supported baseline achieves natural-group paragraph exact match 0.720, highlighting class imbalance. Results include 13 recovered combinations and do not constitute 4,800 identical single-attempt calls. Limitations and provenance are documented below and in `docs/PROVENANCE.md`.
+Scientific prose can state conclusions that go beyond the evidence presented in a figure or table. Checking each claim against visual evidence is time-consuming. We investigate whether model choice and prompting strategy change judgments on the same scientific examples, and how a supervised classifier compares with prompted VLMs. The results describe this dataset and experiment; they do not establish general-purpose scientific reliability.
 
-## Conditions
+## Study at a glance
 
-| Prompt | Description |
+```mermaid
+flowchart TD
+    A[Track 1 source records: sentences, figures, captions and labels] --> B[Fixed evaluation manifest: 300 records]
+    B --> C[4 VLMs × 4 prompts × 300 records]
+    C --> D[4,800 record predictions]
+    D --> E[Track 1 metrics and human-reviewed audit]
+    A --> F[Separate classifier training and validation split]
+    B --> G[Same 300 evaluation records]
+    F --> H[CLIP features + trained projections and classification head]
+    G --> H
+    H --> I[2 seeds: classifier predictions and metrics]
+    E --> J[Model and method comparison]
+    I --> J
+```
+
+### Evaluation data and task
+
+- **300 records:** 150 natural and 150 enriched records, analyzed separately because their sampling distributions differ. The 4,800 combinations contain 26,160 sentence-level predictions across the 16 VLM conditions.
+- **Labels:** `Supported`, `Unsupported Causal Mechanistic`, `Unsupported Entity`, `Unsupported Numerical`, and `Unsupported Other`.
+- **Metrics:** sentence macro-F1 averages class-level F1; paragraph exact match (PEM) requires every sentence label in a record to match the scoring rule. The task supports multiple acceptable labels; see the verification script for normalization details.
+- A 40-record, 225-sentence human review included 56 sentences judged decidable. The review was completed by one person, without blinding. Its scope is a quality check, not an independently annotated replacement test set.
+
+### 1. Prompted VLM experiment
+
+Each model receives the same evaluation records and each prompt condition, using the SiliconFlow API. The experiment runs in Google Colab, saves progress to Google Drive, and can resume from persisted records. Exact API model identifiers were recorded; provider-side model weights are not pinned.
+
+| Model identifier | Short name |
 |---|---|
-| A direct | Zero-shot label definitions and JSON output |
-| B boundaries | Zero-shot with category-boundary instructions |
-| C few-shot | Three labeled multimodal examples included in the prompt |
-| D evidence-first | Zero-shot evidence observation followed by labels; this is not a separate retriever |
+| `deepseek-ai/DeepSeek-V4.1-Flash` | DeepSeek |
+| `Qwen/Qwen3.8-27B` | Qwen3.8 |
+| `Qwen/Qwen3.6-35B-A3B` | Qwen3.6 |
+| `Pro/moonshotai/Kimi-K2.6` | Kimi |
 
-Models: `deepseek-ai/DeepSeek-V4.1-Flash`, `Qwen/Qwen3.8-27B`, `Qwen/Qwen3.6-35B-A3B`, and `Pro/moonshotai/Kimi-K2.6` as recorded by the experiment. These are API identifiers, not pinned model weights. The study does not include a fine-tuned classifier.
-
-## Repository guide
-
-| Path | Contents |
+| Prompt condition | Main instruction |
 |---|---|
-| `notebooks/` | User-provided executed formal and recovery notebooks, with saved outputs |
-| `data/sample_manifest.json` | Record indexes, group membership, few-shot examples and source-dataset hash |
-| `results/predictions_4800.csv.gz` | Gzip-compressed model predictions and provenance, without paper text or image data |
-| `results/summary.csv`, `results/class_metrics.csv` | Recorded overall and per-class metrics, both full and original-only samples |
-| `results/human_audit_summary.csv` | Aggregated comparison to the human-reviewed audit |
-| `scripts/verify_results.py` | Offline verification of the existing tables |
-| `docs/PROVENANCE.md` | File lineage, recovery and access details |
+| `A_direct` | Zero-shot task and label definitions; return structured predictions. |
+| `B_boundaries` | Zero-shot with additional category-boundary guidance. |
+| `C_fewshot` | Three labeled multimodal examples before the target. |
+| `D_evidence` | Observe the supplied evidence before assigning labels. This is **not** a separate evidence-span retrieval system. |
 
-The notebooks are historical snapshots; their saved outputs are not the complete history. The recovery notebook was saved when 9 of 13 were valid; later local parsing completed the remaining results. Raw logs and data are maintained in the private handoff and are not duplicated here.
+Of the 4,800 final combinations, 4,787 were valid in the original workflow and 13 were recovered using the documented recovery procedures. Retry, output-budget and fallback differences mean that the final set is not 4,800 identical first-attempt API calls. See [provenance](docs/PROVENANCE.md).
 
-## Reproduce the existing metrics without API calls
+### 2. Fine-tuned classifier baseline
 
-Requirements: Python 3.9 or newer; the verifier uses only the Python standard library. Obtain `traindev-track-1.jsonl` from the [task organizers' data directory](https://github.com/NLP2CT/NLPCC-2026-Task10-Science/tree/main/data) under their applicable access and usage terms. Run from this repository:
+The additional classifier uses `openai/clip-vit-base-patch32`, revision `3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268`. CLIP's pretrained text and vision encoders are frozen; the text/vision projection matrices and a new classification layer are trained using the training split. The model uses claim text, captions and paragraph context, plus cached features from the same source figures. The image preprocessing is the original CLIP processing; no OCR, new tiling, or new image handling was introduced by the text fix.
+
+Long text is split into chunks of at most 75 content tokens, encoded and mean-pooled. The saved feature audit records 5,616,296 source tokens and the same number processed, with zero omitted by that preprocessing step. This is token coverage, not proof that all details were understood; pooling also loses cross-chunk attention. Training uses seeds 2026 and 2027, five epochs, batch size 64, learning rate 0.0001, partial-label likelihood, and validation macro-F1 for checkpoint selection. The test records and group membership are aligned with the VLM evaluation; the training/validation split is documented in the classifier split file.
+
+**Input and training differ between the approaches.** This is a comparison of complete systems, not a controlled test of fine-tuning alone. The VLMs process the provided images through their APIs; the classifier uses CLIP image features. Few-shot examples are used only in prompt C. The two classifier seeds are not VLM generation repeats.
+
+## What the results show
+
+| Condition | Natural macro-F1 | Enriched macro-F1 | Interpretation |
+|---|---:|---:|---|
+| Qwen3.6, A direct | 0.243 | 0.331 | Direct-prompt reference. |
+| Qwen3.6, C few-shot | 0.368 | 0.462 | Higher than A for this model in both groups. |
+| CLIP classifier, either seed | 0.194 | 0.181 | Both seeds predicted `Supported` for every evaluation sentence. |
+
+The classifier's natural-group PEM is **0.720**, while its enriched-group PEM is **0.000**. Its high natural PEM coexists with single-label collapse, illustrating why accuracy or paragraph exact match alone can be misleading for an imbalanced sample. This is a negative finding: the classifier did not distinguish the unsupported categories in this evaluation. The evidence-first prompt did not consistently improve results across models. The complete comparisons are in [classifier comparison](results/classifier/comparison.csv) and [VLM summary](results/summary.csv).
+
+## File map and traceability
+
+| Path | Role |
+|---|---|
+| [`notebooks/CSC6052_D4_Final_Evaluation.ipynb`](notebooks/CSC6052_D4_Final_Evaluation.ipynb) | Executed VLM evaluation notebook snapshot, with saved outputs. |
+| [`notebooks/CSC6052_D4_13_Incomplete_Recovery.ipynb`](notebooks/CSC6052_D4_13_Incomplete_Recovery.ipynb) | Executed recovery snapshot; later local parsing completed the remaining outcomes. |
+| [`notebooks/CSC6052_D4_Classifier_TextFix.ipynb`](notebooks/CSC6052_D4_Classifier_TextFix.ipynb) | User-provided executed classifier notebook snapshot, including the text-coverage fix. |
+| [`scripts/classifier/`](scripts/classifier/) | Classifier data/scoring, training and full-text feature code required by the notebook. |
+| [`data/sample_manifest.json`](data/sample_manifest.json) | Evaluation IDs, groups, few-shot example IDs and source-dataset hash. |
+| [`results/predictions_4800.csv.gz`](results/predictions_4800.csv.gz) | VLM predictions and provenance without source text or images. |
+| [`results/summary.csv`](results/summary.csv), [`results/class_metrics.csv`](results/class_metrics.csv) | VLM aggregate and per-class results, including original-only and recovered variants. |
+| [`results/human_audit_summary.csv`](results/human_audit_summary.csv) | Aggregate comparison against the human-reviewed sample. |
+| [`results/classifier/`](results/classifier/) | Classifier split, config, text coverage, epoch logs, per-record predictions, per-class metrics and comparison. |
+| [`results/classifier/weights/`](results/classifier/weights/) | Validation-selected classifier model weights for both seeds. Original optimizer checkpoints remain in the private backup. |
+| [`scripts/verify_results.py`](scripts/verify_results.py) | Offline verification of the saved VLM metrics. |
+| [`docs/PROVENANCE.md`](docs/PROVENANCE.md) | Data lineage, recovery, classifier prerequisites and access limitations. |
+
+## Reproduce and verify
+
+**Recompute VLM metrics without making API calls:** obtain `traindev-track-1.jsonl` from the [official task data directory](https://github.com/NLP2CT/NLPCC-2026-Task10-Science/tree/main/data), subject to its terms. With Python 3.9+:
 
 ```bash
 python scripts/verify_results.py --dataset /path/to/traindev-track-1.jsonl
 ```
 
-The script verifies the source file's SHA-256 before selecting records from the manifest. Alternatively, obtain the project's private handoff and locate `04_数据与评分器/正式样本_含文本图像路径标注.json`:
+The verifier checks the source hash and saved 4,800 predictions, 64 summary rows and 320 class rows. It is an independent implementation, not the official scorer. The original scorer is in the [task repository](https://github.com/NLP2CT/NLPCC-2026-Task10-Science).
 
-```bash
-python scripts/verify_results.py --gold /path/to/正式样本_含文本图像路径标注.json
-```
+**Re-run the VLM:** open the final evaluation notebook in Colab, prepare the project data and API credentials as its cells describe, and consult the recovery notebook and provenance for the final 13 combinations. Running requests again incurs API charges and does not guarantee identical outputs.
 
-On Windows, quote the path if it contains spaces. Expected output:
+**Re-run the classifier:** open the executed TextFix notebook in Colab with a GPU. It expects the original source data, the source scripts from `scripts/classifier/`, `sample_manifest.json`, the original baseline summary, an existing CLIP model cache and the original image-feature cache in its specified Google Drive paths. The notebook verifies input hashes. These dependencies and the precise mapping are described in [provenance](docs/PROVENANCE.md). The executed notebook is a historical snapshot; inspect its saved configuration and dependencies before re-running.
 
-```text
-Verified: 4800 predictions, 64 summary rows, 320 class rows; both sample variants. No API calls.
-```
+## Limitations and responsible reuse
 
-The script checks prediction counts and all saved metrics, including the official scorer's prediction-dependent normalization for multiple acceptable labels. This independently implemented check is not the official evaluation code. For the original scorer, obtain it from the official [NLPCC task repository](https://github.com/NLP2CT/NLPCC-2026-Task10-Science).
+- Natural and enriched groups must not be pooled without explaining their distinct sampling. The 300 evaluation IDs do not overlap the saved 20-record development sample and three few-shot examples; the full history of development and split-freeze timing has not been independently established.
+- The human review is small, single-reviewer and non-blind; it does not prove correctness across the full dataset.
+- VLM recovery altered the execution path for 13 combinations; external APIs and hardware introduce reproducibility constraints.
+- Classifier feature coverage is not semantic comprehension; frozen CLIP encoders and image resizing may limit visual reasoning. Two seeds collapsed to one class.
+- We do not claim independent evidence retrieval or Track 2 results. Whether partial fine-tuning and the supplied-evidence prompt satisfy a particular course interpretation should be confirmed with the teaching team.
+- The source dataset and figures are not redistributed here. Obtain them from the organizers and check their terms; verify permissions before redistributing source materials, derived annotations or model outputs. Never commit API keys.
 
-## Data and access
-
-The underlying dataset and figure images belong to the task organizers or their sources; they are not included here. Official acquisition instructions and usage terms: [NLPCC Task 10](https://github.com/NLP2CT/NLPCC-2026-Task10-Science). The full local handoff also contains the 300-record gold JSON. Before publishing derived labels, predictions, audit content, model outputs, figures or original data, check the applicable dataset and model-provider terms; this draft has not completed a rights review. No API keys belong in this repository.
-
-## Evaluation and limitations
-
-- Track 1 uses sentence macro-F1 and paragraph exact match (PEM). `with_recovery` includes 150 records per group; `original_only` retains 144 natural and 145 enriched records with original valid predictions for all 16 conditions.
-- Natural and enriched groups have different sampling distributions and must be reported separately. A saved 20-record development sample and the three prompt examples do not overlap the 300 target record IDs; other development activities and split-freeze timing have not been fully verified.
-- 4,787 combinations were valid in the original workflow; 13 were recovered. Output caps, retries and effective prompt token budgets varied. Per-record bootstrap is not repeated-generation variance.
-- The audit comprises 40 records/225 sentences; 56 were judged decidable. The user confirmed human review of the assisted judgments. The reviewer was not blinded and was a single person.
-- Four models are separate conditions, not independent seeds of one model. We do not claim independent evidence retrieval, classifier fine-tuning, or Track 2 results.
-
-Course: [Final Project Guide](https://nlp-course-cuhksz.github.io/final-project.html). We use the public data and Track 1 evaluation design from the original NLPCC organizers; please cite the original task when reusing the study.
+Project requirements: [CSC6052 final project](https://nlp-course-cuhksz.github.io/final-project.html). Source data and evaluation: [NLPCC 2026 Task 10](https://github.com/NLP2CT/NLPCC-2026-Task10-Science).

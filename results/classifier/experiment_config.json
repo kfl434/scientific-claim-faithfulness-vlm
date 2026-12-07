@@ -1,0 +1,18 @@
+{
+  "version": "same_images_full_text_chunks_v1",
+  "model": "openai/clip-vit-base-patch32",
+  "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+  "seeds": [
+    2026,
+    2027
+  ],
+  "epochs": 5,
+  "batch_size": 64,
+  "learning_rate": 0.0001,
+  "trainable": "unchanged pretrained text/vision projection matrices and new classification layer; encoders frozen",
+  "selection": "unchanged validation macro-F1",
+  "loss": "unchanged partial-label likelihood",
+  "text": "original text template, full token sequence split into 75-token chunks and mean-pooled",
+  "image": "unchanged original cached CLIP image processing, mean-pooled across all images",
+  "limits": "All source text tokens processed but chunk averaging does not guarantee comprehension or cross-chunk attention; original image resizing/cropping unchanged."
+}
