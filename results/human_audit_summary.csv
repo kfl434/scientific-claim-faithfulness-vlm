@@ -1,0 +1,17 @@
+﻿model,prompt,reviewable_sentences,matches,match_fraction,natural_matches,natural_reviewable,enriched_matches,enriched_reviewable,supported_matches,supported_n,contradiction_matches,contradiction_n,causal_matches,causal_n
+deepseek-ai/DeepSeek-V4.1-Flash,A_direct,56,47,0.8392857142857143,32,35,15,21,45,47,2,8,0,1
+deepseek-ai/DeepSeek-V4.1-Flash,B_boundaries,56,45,0.8035714285714286,29,35,16,21,43,47,2,8,0,1
+deepseek-ai/DeepSeek-V4.1-Flash,C_fewshot,56,46,0.8214285714285714,30,35,16,21,45,47,1,8,0,1
+deepseek-ai/DeepSeek-V4.1-Flash,D_evidence,56,41,0.7321428571428571,24,35,17,21,37,47,4,8,0,1
+Qwen/Qwen3.8-27B,A_direct,56,42,0.75,29,35,13,21,38,47,4,8,0,1
+Qwen/Qwen3.8-27B,B_boundaries,56,44,0.7857142857142857,30,35,14,21,40,47,4,8,0,1
+Qwen/Qwen3.8-27B,C_fewshot,56,44,0.7857142857142857,28,35,16,21,41,47,3,8,0,1
+Qwen/Qwen3.8-27B,D_evidence,56,43,0.7678571428571429,29,35,14,21,36,47,7,8,0,1
+Qwen/Qwen3.6-35B-A3B,A_direct,56,46,0.8214285714285714,29,35,17,21,41,47,5,8,0,1
+Qwen/Qwen3.6-35B-A3B,B_boundaries,56,46,0.8214285714285714,29,35,17,21,44,47,2,8,0,1
+Qwen/Qwen3.6-35B-A3B,C_fewshot,56,49,0.875,31,35,18,21,47,47,2,8,0,1
+Qwen/Qwen3.6-35B-A3B,D_evidence,56,40,0.7142857142857143,23,35,17,21,39,47,1,8,0,1
+Pro/moonshotai/Kimi-K2.6,A_direct,56,45,0.8035714285714286,29,35,16,21,41,47,4,8,0,1
+Pro/moonshotai/Kimi-K2.6,B_boundaries,56,46,0.8214285714285714,30,35,16,21,43,47,3,8,0,1
+Pro/moonshotai/Kimi-K2.6,C_fewshot,56,47,0.8392857142857143,30,35,17,21,45,47,2,8,0,1
+Pro/moonshotai/Kimi-K2.6,D_evidence,56,43,0.7678571428571429,27,35,16,21,37,47,5,8,1,1

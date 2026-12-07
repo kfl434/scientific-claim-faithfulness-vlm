@@ -68,4 +68,3 @@ The underlying dataset and figure images belong to the task organizers or their 
 - Four models are separate conditions, not independent seeds of one model. We do not claim independent evidence retrieval, classifier fine-tuning, or Track 2 results.
 
 Course: [Final Project Guide](https://nlp-course-cuhksz.github.io/final-project.html). We use the public data and Track 1 evaluation design from the original NLPCC organizers; please cite the original task when reusing the study.
-
