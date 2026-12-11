@@ -1,0 +1,181 @@
+group,model,method,label,count,sentences
+natural,deepseek-ai/DeepSeek-V4.1-Flash,A_direct,Supported,486,775
+natural,deepseek-ai/DeepSeek-V4.1-Flash,A_direct,Unsupported Causal Mechanistic,80,775
+natural,deepseek-ai/DeepSeek-V4.1-Flash,A_direct,Unsupported Entity,191,775
+natural,deepseek-ai/DeepSeek-V4.1-Flash,A_direct,Scope Overgeneralization,15,775
+natural,deepseek-ai/DeepSeek-V4.1-Flash,A_direct,Contradiction,3,775
+natural,deepseek-ai/DeepSeek-V4.1-Flash,B_boundaries,Supported,519,775
+natural,deepseek-ai/DeepSeek-V4.1-Flash,B_boundaries,Unsupported Causal Mechanistic,75,775
+natural,deepseek-ai/DeepSeek-V4.1-Flash,B_boundaries,Unsupported Entity,151,775
+natural,deepseek-ai/DeepSeek-V4.1-Flash,B_boundaries,Scope Overgeneralization,25,775
+natural,deepseek-ai/DeepSeek-V4.1-Flash,B_boundaries,Contradiction,5,775
+natural,deepseek-ai/DeepSeek-V4.1-Flash,C_fewshot,Supported,649,775
+natural,deepseek-ai/DeepSeek-V4.1-Flash,C_fewshot,Unsupported Causal Mechanistic,59,775
+natural,deepseek-ai/DeepSeek-V4.1-Flash,C_fewshot,Unsupported Entity,50,775
+natural,deepseek-ai/DeepSeek-V4.1-Flash,C_fewshot,Scope Overgeneralization,8,775
+natural,deepseek-ai/DeepSeek-V4.1-Flash,C_fewshot,Contradiction,9,775
+natural,deepseek-ai/DeepSeek-V4.1-Flash,D_evidence,Supported,317,775
+natural,deepseek-ai/DeepSeek-V4.1-Flash,D_evidence,Unsupported Causal Mechanistic,64,775
+natural,deepseek-ai/DeepSeek-V4.1-Flash,D_evidence,Unsupported Entity,337,775
+natural,deepseek-ai/DeepSeek-V4.1-Flash,D_evidence,Scope Overgeneralization,33,775
+natural,deepseek-ai/DeepSeek-V4.1-Flash,D_evidence,Contradiction,24,775
+natural,Qwen/Qwen3.8-27B,A_direct,Supported,280,775
+natural,Qwen/Qwen3.8-27B,A_direct,Unsupported Causal Mechanistic,68,775
+natural,Qwen/Qwen3.8-27B,A_direct,Unsupported Entity,265,775
+natural,Qwen/Qwen3.8-27B,A_direct,Scope Overgeneralization,123,775
+natural,Qwen/Qwen3.8-27B,A_direct,Contradiction,39,775
+natural,Qwen/Qwen3.8-27B,B_boundaries,Supported,383,775
+natural,Qwen/Qwen3.8-27B,B_boundaries,Unsupported Causal Mechanistic,64,775
+natural,Qwen/Qwen3.8-27B,B_boundaries,Unsupported Entity,183,775
+natural,Qwen/Qwen3.8-27B,B_boundaries,Scope Overgeneralization,98,775
+natural,Qwen/Qwen3.8-27B,B_boundaries,Contradiction,47,775
+natural,Qwen/Qwen3.8-27B,C_fewshot,Supported,395,775
+natural,Qwen/Qwen3.8-27B,C_fewshot,Unsupported Causal Mechanistic,60,775
+natural,Qwen/Qwen3.8-27B,C_fewshot,Unsupported Entity,235,775
+natural,Qwen/Qwen3.8-27B,C_fewshot,Scope Overgeneralization,46,775
+natural,Qwen/Qwen3.8-27B,C_fewshot,Contradiction,39,775
+natural,Qwen/Qwen3.8-27B,D_evidence,Supported,320,775
+natural,Qwen/Qwen3.8-27B,D_evidence,Unsupported Causal Mechanistic,55,775
+natural,Qwen/Qwen3.8-27B,D_evidence,Unsupported Entity,282,775
+natural,Qwen/Qwen3.8-27B,D_evidence,Scope Overgeneralization,79,775
+natural,Qwen/Qwen3.8-27B,D_evidence,Contradiction,39,775
+natural,Qwen/Qwen3.6-35B-A3B,A_direct,Supported,471,775
+natural,Qwen/Qwen3.6-35B-A3B,A_direct,Unsupported Causal Mechanistic,51,775
+natural,Qwen/Qwen3.6-35B-A3B,A_direct,Unsupported Entity,211,775
+natural,Qwen/Qwen3.6-35B-A3B,A_direct,Scope Overgeneralization,19,775
+natural,Qwen/Qwen3.6-35B-A3B,A_direct,Contradiction,23,775
+natural,Qwen/Qwen3.6-35B-A3B,B_boundaries,Supported,601,775
+natural,Qwen/Qwen3.6-35B-A3B,B_boundaries,Unsupported Causal Mechanistic,27,775
+natural,Qwen/Qwen3.6-35B-A3B,B_boundaries,Unsupported Entity,125,775
+natural,Qwen/Qwen3.6-35B-A3B,B_boundaries,Scope Overgeneralization,14,775
+natural,Qwen/Qwen3.6-35B-A3B,B_boundaries,Contradiction,8,775
+natural,Qwen/Qwen3.6-35B-A3B,C_fewshot,Supported,638,775
+natural,Qwen/Qwen3.6-35B-A3B,C_fewshot,Unsupported Causal Mechanistic,34,775
+natural,Qwen/Qwen3.6-35B-A3B,C_fewshot,Unsupported Entity,97,775
+natural,Qwen/Qwen3.6-35B-A3B,C_fewshot,Scope Overgeneralization,0,775
+natural,Qwen/Qwen3.6-35B-A3B,C_fewshot,Contradiction,6,775
+natural,Qwen/Qwen3.6-35B-A3B,D_evidence,Supported,511,775
+natural,Qwen/Qwen3.6-35B-A3B,D_evidence,Unsupported Causal Mechanistic,50,775
+natural,Qwen/Qwen3.6-35B-A3B,D_evidence,Unsupported Entity,169,775
+natural,Qwen/Qwen3.6-35B-A3B,D_evidence,Scope Overgeneralization,8,775
+natural,Qwen/Qwen3.6-35B-A3B,D_evidence,Contradiction,37,775
+natural,Pro/moonshotai/Kimi-K2.6,A_direct,Supported,580,775
+natural,Pro/moonshotai/Kimi-K2.6,A_direct,Unsupported Causal Mechanistic,33,775
+natural,Pro/moonshotai/Kimi-K2.6,A_direct,Unsupported Entity,90,775
+natural,Pro/moonshotai/Kimi-K2.6,A_direct,Scope Overgeneralization,59,775
+natural,Pro/moonshotai/Kimi-K2.6,A_direct,Contradiction,13,775
+natural,Pro/moonshotai/Kimi-K2.6,B_boundaries,Supported,577,775
+natural,Pro/moonshotai/Kimi-K2.6,B_boundaries,Unsupported Causal Mechanistic,45,775
+natural,Pro/moonshotai/Kimi-K2.6,B_boundaries,Unsupported Entity,92,775
+natural,Pro/moonshotai/Kimi-K2.6,B_boundaries,Scope Overgeneralization,50,775
+natural,Pro/moonshotai/Kimi-K2.6,B_boundaries,Contradiction,11,775
+natural,Pro/moonshotai/Kimi-K2.6,C_fewshot,Supported,578,775
+natural,Pro/moonshotai/Kimi-K2.6,C_fewshot,Unsupported Causal Mechanistic,57,775
+natural,Pro/moonshotai/Kimi-K2.6,C_fewshot,Unsupported Entity,100,775
+natural,Pro/moonshotai/Kimi-K2.6,C_fewshot,Scope Overgeneralization,24,775
+natural,Pro/moonshotai/Kimi-K2.6,C_fewshot,Contradiction,16,775
+natural,Pro/moonshotai/Kimi-K2.6,D_evidence,Supported,319,775
+natural,Pro/moonshotai/Kimi-K2.6,D_evidence,Unsupported Causal Mechanistic,64,775
+natural,Pro/moonshotai/Kimi-K2.6,D_evidence,Unsupported Entity,270,775
+natural,Pro/moonshotai/Kimi-K2.6,D_evidence,Scope Overgeneralization,97,775
+natural,Pro/moonshotai/Kimi-K2.6,D_evidence,Contradiction,25,775
+enriched,deepseek-ai/DeepSeek-V4.1-Flash,A_direct,Supported,448,860
+enriched,deepseek-ai/DeepSeek-V4.1-Flash,A_direct,Unsupported Causal Mechanistic,102,860
+enriched,deepseek-ai/DeepSeek-V4.1-Flash,A_direct,Unsupported Entity,271,860
+enriched,deepseek-ai/DeepSeek-V4.1-Flash,A_direct,Scope Overgeneralization,18,860
+enriched,deepseek-ai/DeepSeek-V4.1-Flash,A_direct,Contradiction,21,860
+enriched,deepseek-ai/DeepSeek-V4.1-Flash,B_boundaries,Supported,491,860
+enriched,deepseek-ai/DeepSeek-V4.1-Flash,B_boundaries,Unsupported Causal Mechanistic,104,860
+enriched,deepseek-ai/DeepSeek-V4.1-Flash,B_boundaries,Unsupported Entity,206,860
+enriched,deepseek-ai/DeepSeek-V4.1-Flash,B_boundaries,Scope Overgeneralization,33,860
+enriched,deepseek-ai/DeepSeek-V4.1-Flash,B_boundaries,Contradiction,26,860
+enriched,deepseek-ai/DeepSeek-V4.1-Flash,C_fewshot,Supported,666,860
+enriched,deepseek-ai/DeepSeek-V4.1-Flash,C_fewshot,Unsupported Causal Mechanistic,91,860
+enriched,deepseek-ai/DeepSeek-V4.1-Flash,C_fewshot,Unsupported Entity,79,860
+enriched,deepseek-ai/DeepSeek-V4.1-Flash,C_fewshot,Scope Overgeneralization,6,860
+enriched,deepseek-ai/DeepSeek-V4.1-Flash,C_fewshot,Contradiction,18,860
+enriched,deepseek-ai/DeepSeek-V4.1-Flash,D_evidence,Supported,254,860
+enriched,deepseek-ai/DeepSeek-V4.1-Flash,D_evidence,Unsupported Causal Mechanistic,75,860
+enriched,deepseek-ai/DeepSeek-V4.1-Flash,D_evidence,Unsupported Entity,458,860
+enriched,deepseek-ai/DeepSeek-V4.1-Flash,D_evidence,Scope Overgeneralization,37,860
+enriched,deepseek-ai/DeepSeek-V4.1-Flash,D_evidence,Contradiction,36,860
+enriched,Qwen/Qwen3.8-27B,A_direct,Supported,160,860
+enriched,Qwen/Qwen3.8-27B,A_direct,Unsupported Causal Mechanistic,95,860
+enriched,Qwen/Qwen3.8-27B,A_direct,Unsupported Entity,409,860
+enriched,Qwen/Qwen3.8-27B,A_direct,Scope Overgeneralization,134,860
+enriched,Qwen/Qwen3.8-27B,A_direct,Contradiction,62,860
+enriched,Qwen/Qwen3.8-27B,B_boundaries,Supported,275,860
+enriched,Qwen/Qwen3.8-27B,B_boundaries,Unsupported Causal Mechanistic,82,860
+enriched,Qwen/Qwen3.8-27B,B_boundaries,Unsupported Entity,299,860
+enriched,Qwen/Qwen3.8-27B,B_boundaries,Scope Overgeneralization,126,860
+enriched,Qwen/Qwen3.8-27B,B_boundaries,Contradiction,78,860
+enriched,Qwen/Qwen3.8-27B,C_fewshot,Supported,305,860
+enriched,Qwen/Qwen3.8-27B,C_fewshot,Unsupported Causal Mechanistic,74,860
+enriched,Qwen/Qwen3.8-27B,C_fewshot,Unsupported Entity,327,860
+enriched,Qwen/Qwen3.8-27B,C_fewshot,Scope Overgeneralization,81,860
+enriched,Qwen/Qwen3.8-27B,C_fewshot,Contradiction,73,860
+enriched,Qwen/Qwen3.8-27B,D_evidence,Supported,299,860
+enriched,Qwen/Qwen3.8-27B,D_evidence,Unsupported Causal Mechanistic,64,860
+enriched,Qwen/Qwen3.8-27B,D_evidence,Unsupported Entity,343,860
+enriched,Qwen/Qwen3.8-27B,D_evidence,Scope Overgeneralization,74,860
+enriched,Qwen/Qwen3.8-27B,D_evidence,Contradiction,80,860
+enriched,Qwen/Qwen3.6-35B-A3B,A_direct,Supported,411,860
+enriched,Qwen/Qwen3.6-35B-A3B,A_direct,Unsupported Causal Mechanistic,65,860
+enriched,Qwen/Qwen3.6-35B-A3B,A_direct,Unsupported Entity,321,860
+enriched,Qwen/Qwen3.6-35B-A3B,A_direct,Scope Overgeneralization,18,860
+enriched,Qwen/Qwen3.6-35B-A3B,A_direct,Contradiction,45,860
+enriched,Qwen/Qwen3.6-35B-A3B,B_boundaries,Supported,570,860
+enriched,Qwen/Qwen3.6-35B-A3B,B_boundaries,Unsupported Causal Mechanistic,45,860
+enriched,Qwen/Qwen3.6-35B-A3B,B_boundaries,Unsupported Entity,216,860
+enriched,Qwen/Qwen3.6-35B-A3B,B_boundaries,Scope Overgeneralization,14,860
+enriched,Qwen/Qwen3.6-35B-A3B,B_boundaries,Contradiction,15,860
+enriched,Qwen/Qwen3.6-35B-A3B,C_fewshot,Supported,647,860
+enriched,Qwen/Qwen3.6-35B-A3B,C_fewshot,Unsupported Causal Mechanistic,44,860
+enriched,Qwen/Qwen3.6-35B-A3B,C_fewshot,Unsupported Entity,156,860
+enriched,Qwen/Qwen3.6-35B-A3B,C_fewshot,Scope Overgeneralization,1,860
+enriched,Qwen/Qwen3.6-35B-A3B,C_fewshot,Contradiction,12,860
+enriched,Qwen/Qwen3.6-35B-A3B,D_evidence,Supported,451,860
+enriched,Qwen/Qwen3.6-35B-A3B,D_evidence,Unsupported Causal Mechanistic,39,860
+enriched,Qwen/Qwen3.6-35B-A3B,D_evidence,Unsupported Entity,314,860
+enriched,Qwen/Qwen3.6-35B-A3B,D_evidence,Scope Overgeneralization,12,860
+enriched,Qwen/Qwen3.6-35B-A3B,D_evidence,Contradiction,44,860
+enriched,Pro/moonshotai/Kimi-K2.6,A_direct,Supported,533,860
+enriched,Pro/moonshotai/Kimi-K2.6,A_direct,Unsupported Causal Mechanistic,42,860
+enriched,Pro/moonshotai/Kimi-K2.6,A_direct,Unsupported Entity,195,860
+enriched,Pro/moonshotai/Kimi-K2.6,A_direct,Scope Overgeneralization,60,860
+enriched,Pro/moonshotai/Kimi-K2.6,A_direct,Contradiction,30,860
+enriched,Pro/moonshotai/Kimi-K2.6,B_boundaries,Supported,532,860
+enriched,Pro/moonshotai/Kimi-K2.6,B_boundaries,Unsupported Causal Mechanistic,48,860
+enriched,Pro/moonshotai/Kimi-K2.6,B_boundaries,Unsupported Entity,186,860
+enriched,Pro/moonshotai/Kimi-K2.6,B_boundaries,Scope Overgeneralization,65,860
+enriched,Pro/moonshotai/Kimi-K2.6,B_boundaries,Contradiction,29,860
+enriched,Pro/moonshotai/Kimi-K2.6,C_fewshot,Supported,548,860
+enriched,Pro/moonshotai/Kimi-K2.6,C_fewshot,Unsupported Causal Mechanistic,65,860
+enriched,Pro/moonshotai/Kimi-K2.6,C_fewshot,Unsupported Entity,195,860
+enriched,Pro/moonshotai/Kimi-K2.6,C_fewshot,Scope Overgeneralization,21,860
+enriched,Pro/moonshotai/Kimi-K2.6,C_fewshot,Contradiction,31,860
+enriched,Pro/moonshotai/Kimi-K2.6,D_evidence,Supported,311,860
+enriched,Pro/moonshotai/Kimi-K2.6,D_evidence,Unsupported Causal Mechanistic,66,860
+enriched,Pro/moonshotai/Kimi-K2.6,D_evidence,Unsupported Entity,325,860
+enriched,Pro/moonshotai/Kimi-K2.6,D_evidence,Scope Overgeneralization,112,860
+enriched,Pro/moonshotai/Kimi-K2.6,D_evidence,Contradiction,46,860
+natural,CLIP fine-tuned classifier,seed_2026,Supported,775,775
+natural,CLIP fine-tuned classifier,seed_2026,Unsupported Causal Mechanistic,0,775
+natural,CLIP fine-tuned classifier,seed_2026,Unsupported Entity,0,775
+natural,CLIP fine-tuned classifier,seed_2026,Scope Overgeneralization,0,775
+natural,CLIP fine-tuned classifier,seed_2026,Contradiction,0,775
+natural,CLIP fine-tuned classifier,seed_2027,Supported,775,775
+natural,CLIP fine-tuned classifier,seed_2027,Unsupported Causal Mechanistic,0,775
+natural,CLIP fine-tuned classifier,seed_2027,Unsupported Entity,0,775
+natural,CLIP fine-tuned classifier,seed_2027,Scope Overgeneralization,0,775
+natural,CLIP fine-tuned classifier,seed_2027,Contradiction,0,775
+enriched,CLIP fine-tuned classifier,seed_2026,Supported,860,860
+enriched,CLIP fine-tuned classifier,seed_2026,Unsupported Causal Mechanistic,0,860
+enriched,CLIP fine-tuned classifier,seed_2026,Unsupported Entity,0,860
+enriched,CLIP fine-tuned classifier,seed_2026,Scope Overgeneralization,0,860
+enriched,CLIP fine-tuned classifier,seed_2026,Contradiction,0,860
+enriched,CLIP fine-tuned classifier,seed_2027,Supported,860,860
+enriched,CLIP fine-tuned classifier,seed_2027,Unsupported Causal Mechanistic,0,860
+enriched,CLIP fine-tuned classifier,seed_2027,Unsupported Entity,0,860
+enriched,CLIP fine-tuned classifier,seed_2027,Scope Overgeneralization,0,860
+enriched,CLIP fine-tuned classifier,seed_2027,Contradiction,0,860

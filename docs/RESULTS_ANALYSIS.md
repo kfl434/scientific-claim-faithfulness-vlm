@@ -2,6 +2,8 @@
 
 This document explains findings from the completed Track 1 evaluation. Results are relative to the dataset's labels and scoring rules, not an independent determination of scientific truth. The VLM evaluation comprises 300 records, four models and four prompt conditions, yielding 4,800 record-level combinations and 26,160 sentence predictions. Thirteen combinations were recovered after the original workflow; see [provenance](PROVENANCE.md).
 
+For complete false-alarm, missed-error and per-class statistics across the VLM conditions and both classifier seeds, including the A-to-C detection trade-off, see [ERROR_ANALYSIS.md](ERROR_ANALYSIS.md).
+
 The 300 records include a **natural group** (150 records, 775 sentences) and an **enriched group** (150 records, 860 sentences). The enriched group was intentionally sampled to include records with non-Supported labels. These groups have different distributions, so their scores should be reported separately and should not be interpreted as estimates of real-world error prevalence.
 
 ## Prompted VLM results

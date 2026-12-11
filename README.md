@@ -75,8 +75,9 @@ Long text is split into chunks of at most 75 content tokens, encoded and mean-po
 3. **The classifier collapsed to one label.** Both classifier seeds predicted `Supported` for all 1,635 evaluation sentences; they did not distinguish the four unsupported categories. This is a negative result for this classifier configuration, not a finding that fine-tuning cannot work.
 4. **A high PEM can hide failure on minority classes.** The all-Supported classifier reaches natural-group PEM **0.720**, but enriched-group PEM **0.000**. Report sentence macro-F1, per-class results and prediction distributions alongside PEM; the two groups were sampled differently and must be interpreted separately.
 5. **The best overall condition still misses a category.** Qwen3.6 with three examples has F1 **0.000** for `Scope Overgeneralization` in each group, despite leading both groups on macro-F1. A high aggregate score alone does not establish reliable error detection.
+6. **Fewer false alarms can accompany more missed errors.** For Qwen3.6, A → C changes natural-group false alarms from **280 to 116 / 733** and missed errors from **18 to 21 / 42**. In the enriched group, false alarms change from **335 to 133 / 708**, while misses increase from **38 to 72 / 152**. These are descriptive comparisons on the same sentences; the direction varies by model. Binary error detection and correct identification of the error type are distinct outcomes.
 
-The [full results analysis](docs/RESULTS_ANALYSIS.md) explains these comparisons, the human-reviewed sample and a numerical-interpretation example. Exact values and all conditions are available in [classifier comparison](results/classifier/comparison.csv), [VLM summary](results/summary.csv), and [per-class metrics](results/class_metrics.csv).
+The [full results analysis](docs/RESULTS_ANALYSIS.md) explains the study and human-reviewed sample. The [error analysis](docs/ERROR_ANALYSIS.md) defines the false-alarm/miss denominators and provides complete per-condition comparisons; a [Chinese version](docs/ERROR_ANALYSIS_zh.md) contains the full tables. Exact values are available in [binary detection results](results/error_analysis/binary_error_summary.csv), [per-class metrics](results/error_analysis/per_class_official_metrics.csv), [classifier comparison](results/classifier/comparison.csv), and [VLM summary](results/summary.csv).
 
 ## File map and traceability
 
@@ -95,6 +96,9 @@ The [full results analysis](docs/RESULTS_ANALYSIS.md) explains these comparisons
 | [`scripts/verify_results.py`](scripts/verify_results.py) | Offline verification of the saved VLM metrics. |
 | [`docs/PROVENANCE.md`](docs/PROVENANCE.md) | Data lineage, recovery, classifier prerequisites and access limitations. |
 | [`docs/RESULTS_ANALYSIS.md`](docs/RESULTS_ANALYSIS.md) | Prompt-by-prompt comparison, classifier findings, human-review evidence and interpretation. |
+| [`docs/ERROR_ANALYSIS.md`](docs/ERROR_ANALYSIS.md), [`docs/ERROR_ANALYSIS_zh.md`](docs/ERROR_ANALYSIS_zh.md) | Error-detection definitions, complete grouped comparison and limitations; English and Chinese versions. |
+| [`results/error_analysis/`](results/error_analysis/) | Binary false-alarm/miss counts, official-convention per-class metrics and prediction distributions for all conditions. |
+| [`scripts/analyze_error_taxonomy.py`](scripts/analyze_error_taxonomy.py) | Recomputes the error analysis from the verified original dataset and saved predictions. |
 
 ## Reproduce and verify
 
@@ -105,6 +109,12 @@ python scripts/verify_results.py --dataset /path/to/traindev-track-1.jsonl
 ```
 
 The verifier checks the source hash and saved 4,800 predictions, 64 summary rows and 320 class rows. It is an independent implementation, not the official scorer. The original scorer is in the [task repository](https://github.com/NLP2CT/NLPCC-2026-Task10-Science).
+
+To reproduce the false-alarm, miss and class tables without API calls, using the same verified dataset:
+
+```bash
+python scripts/analyze_error_taxonomy.py --dataset /path/to/traindev-track-1.jsonl --output-dir /path/to/new-analysis-output
+```
 
 **Re-run the VLM:** open the final evaluation notebook in Colab, prepare the project data and API credentials as its cells describe, and consult the recovery notebook and provenance for the final 13 combinations. Running requests again incurs API charges and does not guarantee identical outputs.
 
