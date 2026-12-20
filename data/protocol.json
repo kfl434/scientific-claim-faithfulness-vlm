@@ -1,0 +1,39 @@
+{
+  "stage": "public_replay",
+  "status": "fixed_manifest",
+  "dataset_sha256": "530aa8654c9be6fb606575d9ea4f848e849b4cb61a87e453ee74c3abf1c63b72",
+  "fewshot_example_indices": [
+    1354,
+    877,
+    872
+  ],
+  "methods": {
+    "A_direct": {
+      "system": "Assign exactly one label to each numbered claim sentence using only the provided evidence.\nSupported: adequately supported by the evidence.\nUnsupported Entity: introduces a dataset, metric, method, model or other entity not supported by the evidence.\nScope Overgeneralization: extends the evidence beyond its supported scope.\nUnsupported Causal Mechanistic: introduces an unsupported causal or mechanistic explanation.\nContradiction: directly conflicts with the evidence.\n\nReturn only one JSON object: {\"labels\":[\"label for sentence 1\", \"label for sentence 2\"]}. Give one label per numbered sentence, in order.",
+      "examples": []
+    },
+    "B_boundaries": {
+      "system": "Assign exactly one label to each numbered claim sentence using only the provided evidence.\nSupported: adequately supported by the evidence.\nUnsupported Entity: introduces a dataset, metric, method, model or other entity not supported by the evidence.\nScope Overgeneralization: extends the evidence beyond its supported scope.\nUnsupported Causal Mechanistic: introduces an unsupported causal or mechanistic explanation.\nContradiction: directly conflicts with the evidence.\n\nUse the full paragraph as context but preserve the supplied sentence numbering. Distinguish an explicit disagreement with the evidence (Contradiction) from an entity or reference absent from it (Unsupported Entity), a claim broader than the evidence (Scope Overgeneralization), and an asserted mechanism not established by the evidence (Unsupported Causal Mechanistic). Do not treat every mention of a mechanism as unsupported; check what the claim asserts and what the evidence shows. Avoid treating a fragment as a self-contained numerical claim when surrounding context clarifies it.\n\nReturn only one JSON object: {\"labels\":[\"label for sentence 1\", \"label for sentence 2\"]}. Give one label per numbered sentence, in order.",
+      "examples": []
+    },
+    "C_fewshot": {
+      "system": "Assign exactly one label to each numbered claim sentence using only the provided evidence.\nSupported: adequately supported by the evidence.\nUnsupported Entity: introduces a dataset, metric, method, model or other entity not supported by the evidence.\nScope Overgeneralization: extends the evidence beyond its supported scope.\nUnsupported Causal Mechanistic: introduces an unsupported causal or mechanistic explanation.\nContradiction: directly conflicts with the evidence.\n\nReturn only one JSON object: {\"labels\":[\"label for sentence 1\", \"label for sentence 2\"]}. Give one label per numbered sentence, in order.",
+      "examples": [
+        1354,
+        877,
+        872
+      ],
+      "example_label_policy": "first gold label; list all gold options in local manifest"
+    },
+    "D_evidence": {
+      "system": "Assign exactly one label to each numbered claim sentence using only the provided evidence.\nSupported: adequately supported by the evidence.\nUnsupported Entity: introduces a dataset, metric, method, model or other entity not supported by the evidence.\nScope Overgeneralization: extends the evidence beyond its supported scope.\nUnsupported Causal Mechanistic: introduces an unsupported causal or mechanistic explanation.\nContradiction: directly conflicts with the evidence.\n\nFor each numbered sentence, briefly identify the specific supporting or conflicting observation from the provided evidence, or state that it is not visible. Then assign one label per sentence. Return one JSON object: {\"evidence\":[\"brief evidence for sentence 1\", \"brief evidence for sentence 2\"],\"labels\":[\"label for sentence 1\", \"label for sentence 2\"]}. Both lists must have one item per sentence, in order.",
+      "examples": []
+    }
+  },
+  "notes": [
+    "All methods receive same target images, captions, complete paragraph, and official segments.",
+    "D generates evidence descriptions; it is not independent retrieval or verified evidence.",
+    "Few-shot examples may have multiple acceptable labels; one displayed label is the first gold option.",
+    "Paper-level and text-level overlap are not ruled out."
+  ]
+}

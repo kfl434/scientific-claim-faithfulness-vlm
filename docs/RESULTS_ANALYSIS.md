@@ -24,7 +24,7 @@ Source: [comparison.csv](../results/classifier/comparison.csv) and [summary.csv]
 - **C gives the strongest overall observed result.** Qwen3.6 + C scores 0.368 and 0.462, versus the same model's direct scores of 0.243 and 0.331. The improvement is not universal: DeepSeek's natural-group C score is below A.
 - **D does not consistently improve labeling.** D is below C for every model in both groups. Relative to A, D is lower for all four models in the natural group and higher for two models in the enriched group. D processes supplied evidence; there is no separate evidence-span retrieval stage, and the generated evidence explanations were not independently verified.
 
-The arithmetic mean across the four selected models is 0.256 / 0.335 for A, 0.286 / 0.377 for B, 0.304 / 0.402 for C, and 0.197 / 0.330 for D, respectively, natural / enriched. These means describe the four model conditions in this study; they are not population estimates or repeated-generation trials.
+The arithmetic mean across the four selected models is 0.256 / 0.335 for A, 0.286 / 0.377 for B, 0.304 / 0.401 for C, and 0.197 / 0.329 for D, respectively, natural / enriched. These means describe the four model conditions in this study; they are not population estimates or repeated-generation trials.
 
 ### What the best aggregate result misses
 

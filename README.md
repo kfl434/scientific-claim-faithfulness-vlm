@@ -4,6 +4,21 @@
 
 Can a system determine whether sentences in a scientific paper are supported by their accompanying figures and tables? This project compares **four vision–language models (VLMs) under four prompting strategies**, then adds a **partially fine-tuned CLIP-based classifier** as a distinct supervised baseline. The comparison uses the same selected evaluation records and Track 1 metrics.
 
+## Reproduce the main findings
+
+With Python 3.12, run these commands at the repository root. The download step obtains the public Task 10 JSONL. The analysis runs offline using saved predictions, without API credentials, training or GPU inference.
+
+```bash
+python -m pip install -r requirements.txt
+python scripts/prepare_evaluation_data.py --download
+python scripts/reproduce.py
+python scripts/test_replay.py
+```
+
+**Expected result.** Prompt C has the highest four-model mean Macro-F1 (0.304 natural, 0.401 enriched). For Qwen3.6, C reduces enriched false alarms from 335 to 133 while increasing misses from 38 to 72. D averages 407 output tokens per final cell. Read the regenerated tables and SVG charts under `build/`.
+
+[Full instructions and verification boundaries](docs/REPLAY.md) cover local input files, the official scorer, prompt assembly, optional CLIP feature preparation and separate fresh runs.
+
 ## Research motivation
 
 Scientific prose can state conclusions that go beyond the evidence presented in a figure or table. Checking each claim against visual evidence is time-consuming. We investigate whether model choice and prompting strategy change judgments on the same scientific examples, and how a supervised classifier compares with prompted VLMs. The results describe this dataset and experiment; they do not establish general-purpose scientific reliability.
@@ -116,9 +131,9 @@ To reproduce the false-alarm, miss and class tables without API calls, using the
 python scripts/analyze_error_taxonomy.py --dataset /path/to/traindev-track-1.jsonl --output-dir /path/to/new-analysis-output
 ```
 
-**Re-run the VLM:** open the final evaluation notebook in Colab, prepare the project data and API credentials as its cells describe, and consult the recovery notebook and provenance for the final 13 combinations. Running requests again incurs API charges and does not guarantee identical outputs.
+**Full input check.** Run `python scripts/prepare_evaluation_data.py --download --full`, then `python scripts/check_inputs.py` and `python scripts/reproduce.py`. This also checks the CLIP inputs, 16 request fingerprints and 36 official scoring rows.
 
-**Re-run the classifier:** open the executed TextFix notebook in Colab with a GPU. It expects the original source data, the source scripts from `scripts/classifier/`, `sample_manifest.json`, the original baseline summary, an existing CLIP model cache and the original image-feature cache in its specified Google Drive paths. The notebook verifies input hashes. These dependencies and the precise mapping are described in [provenance](docs/PROVENANCE.md). The executed notebook is a historical snapshot; inspect its saved configuration and dependencies before re-running.
+**Fresh execution.** Follow the [replay guide](docs/REPLAY.md). Use the generated VLM notebook and matching package or the classifier CLI. The notebooks under notebooks/ preserve the historical execution outputs. Model calls and training are separate, optional operations.
 
 ## Limitations and responsible reuse
 

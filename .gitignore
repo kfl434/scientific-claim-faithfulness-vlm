@@ -7,3 +7,9 @@ __pycache__/
 private/
 .ipynb_checkpoints/
 results/predictions_4800.csv
+
+/local/
+/build/
+.venv/
+*.jsonl
+*.zip

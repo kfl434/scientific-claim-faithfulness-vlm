@@ -1,0 +1,114 @@
+[
+  {
+    "model": "Pro/moonshotai/Kimi-K2.6",
+    "method": "A_direct",
+    "index": 790,
+    "output_cap": 8192,
+    "fingerprint": "1463ba7504df18c1aa3c8e4d67109913597e795749f4f2a0643b6c77fc208a96"
+  },
+  {
+    "model": "Pro/moonshotai/Kimi-K2.6",
+    "method": "B_boundaries",
+    "index": 759,
+    "output_cap": 8192,
+    "fingerprint": "f9962df31e4f920520ecfc95b4ec40f4ff61d5f4cf898075f18ea5263e319744"
+  },
+  {
+    "model": "Pro/moonshotai/Kimi-K2.6",
+    "method": "C_fewshot",
+    "index": 790,
+    "output_cap": 8192,
+    "fingerprint": "600ea733db0a15721207fed53f7b17f1048a90be132e5dee8724ed824baa4331"
+  },
+  {
+    "model": "Pro/moonshotai/Kimi-K2.6",
+    "method": "D_evidence",
+    "index": 475,
+    "output_cap": 8192,
+    "fingerprint": "631a7a1a05f2d082cea7c3b60eb12116666a31992d631e577eef3df1bf4519b3"
+  },
+  {
+    "model": "Qwen/Qwen3.6-35B-A3B",
+    "method": "A_direct",
+    "index": 790,
+    "output_cap": 8192,
+    "fingerprint": "de69476f16dedfac18f17d2631054aaa780aaa8e8140e6142595d5f2df37d58b"
+  },
+  {
+    "model": "Qwen/Qwen3.6-35B-A3B",
+    "method": "B_boundaries",
+    "index": 790,
+    "output_cap": 8192,
+    "fingerprint": "68e0c43cdad454f5f587cffea3d6ed17d20f55f54fb905d007b41c8fab1ae42e"
+  },
+  {
+    "model": "Qwen/Qwen3.6-35B-A3B",
+    "method": "C_fewshot",
+    "index": 581,
+    "output_cap": 8192,
+    "fingerprint": "98902a07266526c4e89edc40032624bdbc51215664415d894decf20309f45905"
+  },
+  {
+    "model": "Qwen/Qwen3.6-35B-A3B",
+    "method": "D_evidence",
+    "index": 790,
+    "output_cap": 8192,
+    "fingerprint": "9dc8ceb1a6a3aee843454020e3334e86273fa02c6b8070321517e1d1ffd19eb4"
+  },
+  {
+    "model": "Qwen/Qwen3.8-27B",
+    "method": "A_direct",
+    "index": 790,
+    "output_cap": 8192,
+    "fingerprint": "f399a1a93829f550867f09e91f126a5d44d5965d49b318b6eaa87a75f9a4b874"
+  },
+  {
+    "model": "Qwen/Qwen3.8-27B",
+    "method": "B_boundaries",
+    "index": 2891,
+    "output_cap": 8192,
+    "fingerprint": "e7d585271e21175f4a07bfbc3f6080a140dbbc507c1a2a252b58869a6fa4a510"
+  },
+  {
+    "model": "Qwen/Qwen3.8-27B",
+    "method": "C_fewshot",
+    "index": 790,
+    "output_cap": 8192,
+    "fingerprint": "34fac53b3773f5358ecd4f5646d190994511d539425e22486747f678c29f29be"
+  },
+  {
+    "model": "Qwen/Qwen3.8-27B",
+    "method": "D_evidence",
+    "index": 790,
+    "output_cap": 8192,
+    "fingerprint": "b624b5ef604a3217096576360cf0fa5b94d9123134a245d44e375e7b21187f25"
+  },
+  {
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "method": "A_direct",
+    "index": 790,
+    "output_cap": 8192,
+    "fingerprint": "1c7f1caf33713d247c00936ebbf735bb27f8148816e19d55e98f2b11b6e1a2fd"
+  },
+  {
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "method": "B_boundaries",
+    "index": 790,
+    "output_cap": 8192,
+    "fingerprint": "f041bff6665e600d88bd8e930bda6bb0673c6c13c3bdaed3db8c08d3e0fbb307"
+  },
+  {
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "method": "C_fewshot",
+    "index": 790,
+    "output_cap": 8192,
+    "fingerprint": "5bfb082d7429de1249e8f96e18711006ab5dcfc1af65b6fdc180b86a2264e23a"
+  },
+  {
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "method": "D_evidence",
+    "index": 790,
+    "output_cap": 8192,
+    "fingerprint": "8b7f7069573d1907c7e6e3efa4f52a26c9c129defc78e6aa3bc812d8f2c19c6c"
+  }
+]
